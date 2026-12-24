@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechSathi | Tech Guides, Gaming Tips &amp; Best Picks</title>
+  <meta name="description" content="Read easy-to-follow Tech Guides, Gaming Tips, and smart buying recommendations on TechSathi.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="TechSathi | Tech Guides, Gaming Tips &amp; Best Picks">
+  <meta property="og:description" content="Practical tech and gaming tips explained in simple English.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2338bdf8'/%3E%3Ctext x='32' y='44' font-size='32' font-family='Arial, sans-serif' font-weight='bold' text-anchor='middle' fill='%230f172a'%3ETS%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #b6c2d4;
+      --line: #334155;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--card); padding: 8px 14px; border-radius: 8px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; flex-wrap: wrap; list-style: none; gap: 4px; }
+    nav a { display: block; padding: 8px 12px; color: var(--muted); text-decoration: none; border-radius: 8px; transition: color .2s, background-color .2s; }
+    nav a:hover { color: var(--accent); background: var(--card); }
+    .menu-btn {
+      display: none; background: var(--card); color: var(--text);
+      border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 14px; font: inherit; cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px;
+      border: 2px solid var(--accent); background: var(--accent); color: #082032;
+      font: inherit; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background-color .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(56, 189, 248, .25); }
+    .btn-outline { background: transparent; color: var(--accent); }
+    .btn-outline:hover { background: rgba(56, 189, 248, .1); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .hero { text-align: center; padding: 88px 0 72px; background: radial-gradient(ellipse at top, rgba(56, 189, 248, .18), transparent 65%); }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.25; max-width: 820px; margin: 0 auto 18px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 640px; margin: 0 auto 30px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.3; margin-bottom: 8px; }
+    .section-intro { color: var(--muted); margin-bottom: 32px; max-width: 700px; }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; align-items: start; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+    .card h3 { font-size: 1.25rem; line-height: 1.4; margin: 10px 0; }
+    .card p, .card li { color: var(--muted); }
+    .featured .grid { align-items: stretch; }
+    .featured .card { display: flex; flex-direction: column; }
+    .featured .card .btn { margin-top: auto; }
+    .featured .card p { margin-bottom: 18px; }
+    .badge { align-self: flex-start; display: inline-block; font-size: .8rem; font-weight: 700; color: var(--accent); background: rgba(56, 189, 248, .12); border-radius: 99px; padding: 3px 12px; }
+    .note { color: var(--muted); font-size: .9rem; margin-top: 20px; }
+
+    /* Advertisement */
+    .ad-section { padding: 48px 0; }
+    .ad-box {
+      min-height: 160px; max-width: 800px; margin: 0 auto;
+      border: 2px dashed var(--line); border-radius: var(--radius);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: var(--muted); padding: 24px;
+    }
+    .ad-label { font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+
+    /* Guides */
+    .guide-full { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .guide-full ol { padding-left: 22px; margin: 8px 0; }
+    .js .guide-full[hidden] { display: none; }
+    .toggle { margin-top: 16px; padding: 8px 18px; }
+    html:not(.js) .toggle { display: none; }
+
+    /* Text blocks */
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .panel + .panel { margin-top: 24px; }
+    .panel p, .panel li { color: var(--muted); }
+    .panel p + p { margin-top: 12px; }
+    .panel h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+    .panel ul { padding-left: 22px; }
+    .contact { text-align: center; }
+    .contact .section-intro { margin-left: auto; margin-right: auto; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 32px 0; text-align: center; color: var(--muted); }
+    footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; list-style: none; margin-bottom: 14px; }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .js .menu-btn { display: block; }
+      .js nav { display: none; width: 100%; padding-bottom: 14px; }
+      .js nav.open { display: block; }
+      .js nav ul { flex-direction: column; }
+      html:not(.js) header { position: static; }
+      section { padding: 48px 0; }
+      .hero { padding: 60px 0 48px; }
+    }
+    @media (max-width: 420px) {
+      .hero-actions .btn { width: 100%; }
+      .panel { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <script>document.documentElement.classList.add("js");</script>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">Tech<span>Sathi</span></a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">☰ Menu</button>
+      <nav id="siteNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#guides">Guides</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>Pick the Right Tech, <span>Play Better Games</span></h1>
+        <p>Tech Guides, Gaming Tips, and Best Picks in simple English.<br>Understand what you actually need before you buy.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#featured">View Best Picks</a>
+          <a class="btn btn-outline" href="#guides">Read Guides</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" id="featured">
+      <div class="container">
+        <h2>Featured Recommendations</h2>
+        <p class="section-intro">Product category suggestions with honest pros and cons instead of pushing a single model.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="badge">Budget Audio</span>
+            <h3>Wired Earphones (with mic)</h3>
+            <p>A great budget-friendly option. No charging hassle and very low audio delay while gaming. Con: the cable can tangle, and many newer phones require an adapter.</p>
+            <a class="btn" href="https://www.amazon.in/s?k=wired+earphones+with+mic" target="_blank" rel="nofollow sponsored noopener">Check Details</a>
+          </article>
+          <article class="card">
+            <span class="badge">Travel Essential</span>
+            <h3>10000mAh Power Bank</h3>
+            <p>A balanced size for daily carry. Make sure to check fast charging support compatible with your phone. Con: the actual usable capacity delivered to your phone is lower than the advertised rating.</p>
+            <a class="btn" href="https://www.amazon.in/s?k=10000mah+power+bank" target="_blank" rel="nofollow sponsored noopener">Check Details</a>
+          </article>
+          <article class="card">
+            <span class="badge">Mobile Gaming</span>
+            <h3>Phone Cooling Fan</h3>
+            <p>Can help lower your phone's temperature during long gaming sessions. Con: requires separate power, adds weight, and will not fix lag caused by a weak network.</p>
+            <a class="btn" href="https://www.amazon.in/s?k=mobile+phone+cooling+fan" target="_blank" rel="nofollow sponsored noopener">Check Details</a>
+          </article>
+        </div>
+        <p class="note">Disclosure: Some links may be affiliate links. Read full details in our <a href="#disclosure">Affiliate Disclosure</a>.</p>
+      </div>
+    </section>
+
+    <aside class="ad-section" aria-label="Advertisement">
+      <div class="container">
+        <div class="ad-box" id="ad-slot">
+          <span class="ad-label">Advertisement</span>
+          <p>This space is reserved for future advertisements.</p>
+        </div>
+      </div>
+    </aside>
+
+    <section id="guides">
+      <div class="container">
+        <h2>Useful Guides</h2>
+        <p class="section-intro">Short and practical guides for everyday use.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="badge">Phone Tips</span>
+            <h3>How to Make Your Phone Battery Last Longer?</h3>
+            <p>Simple settings adjustments that can improve your battery backup.</p>
+            <div class="guide-full" id="guide1">
+              <ol>
+                <li>Set screen brightness to Auto and screen timeout to 30 seconds.</li>
+                <li>Check the Battery section in Settings to see which app is draining the most power.</li>
+                <li>Turn off Hotspot, GPS, and Bluetooth when not needed.</li>
+                <li>Avoid charging your phone in direct sunlight or under a pillow, as heat damages the battery.</li>
+                <li>Use a good-quality charger that is compatible with your phone.</li>
+              </ol>
+              <p>If your battery looks swollen, stop charging the phone immediately and visit a service center.</p>
+            </div>
+            <button type="button" class="btn btn-outline toggle" aria-expanded="false" aria-controls="guide1">Read More</button>
+          </article>
+          <article class="card">
+            <span class="badge">Gaming Tips</span>
+            <h3>How to Reduce Lag in Mobile Gaming?</h3>
+            <p>First identify whether the issue is your network or your phone.</p>
+            <div class="guide-full" id="guide2">
+              <ol>
+                <li>Check the ping inside the game. High or fluctuating ping indicates a network issue.</li>
+                <li>Set Graphics to Low or Medium and keep the frame rate stable.</li>
+                <li>Close background downloads, cloud backups, and unnecessary apps.</li>
+                <li>Keep at least a few GB of free storage space on your phone.</li>
+                <li>If your phone overheats, take a short break and remove the phone case.</li>
+              </ol>
+              <p>Avoid installing unknown "game booster" apps. Many of them only display ads or ask for unnecessary permissions.</p>
+            </div>
+            <button type="button" class="btn btn-outline toggle" aria-expanded="false" aria-controls="guide2">Read More</button>
+          </article>
+          <article class="card">
+            <span class="badge">Online Safety</span>
+            <h3>How to Avoid Scams While Shopping Online?</h3>
+            <p>A two-minute check before ordering can save your money.</p>
+            <div class="guide-full" id="guide3">
+              <ol>
+                <li>Read the website URL carefully. Watch out for look-alike fake domain names.</li>
+                <li>Check the seller's rating, warranty terms, and return policy.</li>
+                <li>Do not just read 5-star reviews—check 2-star and 3-star reviews too.</li>
+                <li>Never share your OTP, UPI PIN, or card details with anyone.</li>
+                <li>You never need to enter a UPI PIN to receive money.</li>
+              </ol>
+              <p>In India, if you experience online financial fraud, immediately call 1930 or file a complaint at <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+            </div>
+            <button type="button" class="btn btn-outline toggle" aria-expanded="false" aria-controls="guide3">Read More</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="panel">
+          <h2>About TechSathi</h2>
+          <p>TechSathi is a website where tech and gaming information is shared in simple, easy-to-understand language.</p>
+          <p>Our goal is to help you make smart decisions without heavy technical jargon. We do not claim to have tested any product that we have not actually used.</p>
+        </div>
+        <div class="panel" id="disclosure">
+          <h2>Affiliate Disclosure</h2>
+          <p>Some links on this website may be affiliate links. If you make a purchase through such a link, we may earn a small commission at no extra cost to you.</p>
+          <p>Commissions do not influence our opinions. Prices, availability, and features can change, so please verify details on the seller's website before purchasing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <div class="panel">
+          <h2>Privacy Policy</h2>
+          <p>Last updated: December 24, 2026</p>
+
+          <h3>Information We Collect</h3>
+          <p>If you email us or submit a Google Form, the information you provide (such as your name, email, and message) is used solely to respond to you. Google Forms are governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. Our hosting provider may log basic technical data such as IP addresses and browser types for security and operational purposes.</p>
+
+          <h3>Cookies</h3>
+          <p>Cookies are small files that store information in your browser. This website or third-party services may use them for functionality, analytics, and advertising. You can remove or block cookies through your browser settings.</p>
+
+          <h3>Analytics</h3>
+          <p>To improve the website, we may use services like Google Analytics. These services may collect data such as pages viewed, device type, approximate location, and visit duration.</p>
+
+          <h3>Third-party Ad Networks</h3>
+          <p>We may display ads from Google AdSense or other ad networks. Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this or other websites. You can opt out of personalized advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>. Options for other vendors can be found at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</p>
+
+          <h3>Affiliate and External Links</h3>
+          <p>External websites (such as online stores) use their own cookies and privacy policies. Once you visit them, their policies apply.</p>
+
+          <h3>Your Choices and Updates</h3>
+          <p>To view, correct, or request deletion of information you have sent us, please <a href="#contact">contact us</a>. Any updates to this policy will be reflected in the date above.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="section-intro">Send us your questions, suggestions, or report any error.</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:contact@example.com?subject=TechSathi%20Website%20Enquiry">Send Email</a>
+          <a class="btn btn-outline" href="https://docs.google.com/forms/" target="_blank" rel="noopener">Fill Google Form</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#guides">Guides</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#disclosure">Disclosure</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p>&copy; 2026 TechSathi</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById("menuBtn");
+      var nav = document.getElementById("siteNav");
+
+      function setMenu(open) {
+        nav.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.textContent = open ? "✕ Close" : "☰ Menu";
+      }
+
+      menuBtn.addEventListener("click", function () {
+        setMenu(!nav.classList.contains("open"));
+      });
+
+      nav.addEventListener("click", function (event) {
+        if (event.target.tagName === "A") setMenu(false);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && nav.classList.contains("open")) {
+          setMenu(false);
+          menuBtn.focus();
+        }
+      });
+
+      document.querySelectorAll(".toggle").forEach(function (button) {
+        var content = document.getElementById(button.getAttribute("aria-controls"));
+        content.hidden = true;
+        button.addEventListener("click", function () {
+          var opening = content.hidden;
+          content.hidden = !opening;
+          button.setAttribute("aria-expanded", String(opening));
+          button.textContent = opening ? "Show Less" : "Read More";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
