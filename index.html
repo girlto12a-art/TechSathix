@@ -482,7 +482,91 @@
     }
   </style>
 </head>
-<body>
+<body><div id="ageGate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);">
+  <div style="max-width:380px;width:100%;background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:16px;padding:24px;text-align:center;font-family:system-ui,sans-serif;">
+    <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:999px;border:1px solid #64748b;display:flex;align-items:center;justify-content:center;font-weight:700;">18+</div>
+    <h2 style="margin:0 0 8px;font-size:1.25rem;">Are you 18 or older?</h2>
+    <p style="margin:0 0 20px;color:#cbd5e1;font-size:0.95rem;line-height:1.5;">
+      Please confirm your age before continuing to this website.
+    </p>
+    <div style="display:flex;gap:10px;">
+      <button type="button" id="exitAgeBtn" style="flex:1;padding:12px;border-radius:10px;border:1px solid #475569;background:transparent;color:#f1f5f9;font-weight:600;cursor:pointer;">
+        No, Exit
+      </button>
+      <button type="button" id="confirmAgeBtn" style="flex:1;padding:12px;border-radius:10px;border:none;background:#f8fafc;color:#0f172a;font-weight:700;cursor:pointer;">
+        Yes, I'm 18+
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var key = "techsathi_age_verified";
+    var gate = document.getElementById("ageGate");
+    var yesBtn = document.getElementById("confirmAgeBtn");
+    var noBtn = document.getElementById("exitAgeBtn");
+
+    if (!gate || !yesBtn || !noBtn) return;
+
+    if (localStorage.getItem(key) === "true") {
+      gate.style.display = "none";
+      return;
+    }
+
+    yesBtn.addEventListener("click", function () {
+      localStorage.setItem(key, "true");
+      gate.style.display = "none";
+    });
+
+    noBtn.addEventListener("click", function () {
+      window.location.replace("https://www.google.com");
+    });
+  })();
+</script><div id="ageGate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);">
+  <div style="max-width:380px;width:100%;background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:16px;padding:24px;text-align:center;font-family:system-ui,sans-serif;">
+    <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:999px;border:1px solid #64748b;display:flex;align-items:center;justify-content:center;font-weight:700;">18+</div>
+    <h2 style="margin:0 0 8px;font-size:1.25rem;">Are you 18 or older?</h2>
+    <p style="margin:0 0 20px;color:#cbd5e1;font-size:0.95rem;line-height:1.5;">
+      Please confirm your age before continuing to this website.
+    </p>
+    <div style="display:flex;gap:10px;">
+      <button type="button" id="exitAgeBtn" style="flex:1;padding:12px;border-radius:10px;border:1px solid #475569;background:transparent;color:#f1f5f9;font-weight:600;cursor:pointer;">
+        No, Exit
+      </button>
+      <button type="button" id="confirmAgeBtn" style="flex:1;padding:12px;border-radius:10px;border:none;background:#f8fafc;color:#0f172a;font-weight:700;cursor:pointer;">
+        Yes, I'm 18+
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var key = "techsathi_age_verified";
+    var gate = document.getElementById("ageGate");
+    var yesBtn = document.getElementById("confirmAgeBtn");
+    var noBtn = document.getElementById("exitAgeBtn");
+
+    if (!gate || !yesBtn || !noBtn) return;
+
+    if (localStorage.getItem(key) === "true") {
+      gate.style.display = "none";
+      return;
+    }
+
+    yesBtn.addEventListener("click", function () {
+      localStorage.setItem(key, "true");
+      gate.style.display = "none";
+    });
+
+    noBtn.addEventListener("click", function () {
+      window.location.replace("https://www.google.com");
+    });
+  })();
+</script>
+  
+  
   <script>document.documentElement.classList.add("js");</script>
   <a class="skip" href="#main">Skip to main content</a>
 
